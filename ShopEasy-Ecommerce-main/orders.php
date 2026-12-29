@@ -17,7 +17,7 @@ require_login();
 
 $order_id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 
-$page_title = 'My Orders';
+$page_title = 'Мои заказы';
 include 'includes/header.php';
 ?>
 
@@ -32,8 +32,8 @@ include 'includes/header.php';
     ?>
 
     <?php if (!$order): ?>
-        <p class="empty-message">Order not found.</p>
-        <div class="center"><a href="orders.php" class="btn">Back to Orders</a></div>
+        <p class="empty-message">Заказ не найден.</p>
+        <div class="center"><a href="orders.php" class="btn">Назад к заказам</a></div>
     <?php else: ?>
         <?php
         // Get the items in this order (with product names).
@@ -48,20 +48,20 @@ include 'includes/header.php';
         $items = $stmt->get_result();
         ?>
 
-        <a href="orders.php" class="back-link">&larr; Back to Orders</a>
+        <a href="orders.php" class="back-link">&larr; Назад к заказам</a>
         <h1 class="page-title">Order #<?php echo (int)$order['id']; ?></h1>
 
         <div class="order-detail-head">
-            <p><strong>Date:</strong> <?php echo date('d M Y, H:i', strtotime($order['created_at'])); ?></p>
-            <p><strong>Status:</strong> <span class="badge status-<?php echo strtolower($order['status']); ?>">
-               <?php echo e($order['status']); ?></span></p>
-            <p><strong>Phone:</strong> <?php echo e($order['phone']); ?></p>
-            <p><strong>Delivery Address:</strong> <?php echo e($order['address']); ?></p>
+            <p><strong>Дата:</strong> <?php echo date('d.m.Y, H:i', strtotime($order['created_at'])); ?></p>
+            <p><strong>Статус:</strong> <span class="badge status-<?php echo strtolower($order['status']); ?>">
+                <?php echo e(status_label($order['status'])); ?></span></p>
+            <p><strong>Телефон:</strong> <?php echo e($order['phone']); ?></p>
+            <p><strong>Адрес доставки:</strong> <?php echo e($order['address']); ?></p>
         </div>
 
         <table class="data-table">
             <thead>
-                <tr><th>Product</th><th>Price</th><th>Quantity</th><th>Subtotal</th></tr>
+                <tr><th>Товар</th><th>Цена</th><th>Количество</th><th>Сумма</th></tr>
             </thead>
             <tbody>
                 <?php while ($item = $items->fetch_assoc()): ?>
@@ -75,7 +75,7 @@ include 'includes/header.php';
             </tbody>
             <tfoot>
                 <tr>
-                    <td colspan="3" class="text-right"><strong>Total</strong></td>
+                    <td colspan="3" class="text-right"><strong>Итого</strong></td>
                     <td><strong><?php echo money($order['total_amount']); ?></strong></td>
                 </tr>
             </tfoot>
@@ -91,20 +91,16 @@ include 'includes/header.php';
     $orders = $stmt->get_result();
     ?>
 
-    <h1 class="page-title">My Orders</h1>
+    <h1 class="page-title">Мои заказы</h1>
 
     <?php if ($orders->num_rows === 0): ?>
-        <p class="empty-message">You have not placed any orders yet.
-           <a href="products.php">Start shopping</a>.</p>
+        <p class="empty-message">Вы ещё не оформляли заказы.
+           <a href="products.php">Начать покупки</a>.</p>
     <?php else: ?>
         <table class="data-table">
             <thead>
                 <tr>
-                    <th>Order ID</th>
-                    <th>Date</th>
-                    <th>Total</th>
-                    <th>Status</th>
-                    <th>Action</th>
+                    <th>Номер заказа</th><th>Дата</th><th>Итого</th><th>Статус</th><th>Действие</th>
                 </tr>
             </thead>
             <tbody>
@@ -114,8 +110,8 @@ include 'includes/header.php';
                         <td><?php echo date('d M Y', strtotime($order['created_at'])); ?></td>
                         <td><?php echo money($order['total_amount']); ?></td>
                         <td><span class="badge status-<?php echo strtolower($order['status']); ?>">
-                            <?php echo e($order['status']); ?></span></td>
-                        <td><a href="orders.php?id=<?php echo (int)$order['id']; ?>" class="link">View Details</a></td>
+                                <?php echo e(status_label($order['status'])); ?></span></td>
+                            <td><a href="orders.php?id=<?php echo (int)$order['id']; ?>" class="link">Подробнее</a></td>
                     </tr>
                 <?php endwhile; ?>
             </tbody>

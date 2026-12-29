@@ -29,7 +29,17 @@ function e($text)
  */
 function money($amount)
 {
-    return '$' . number_format((float)$amount, 2);
+    return number_format((float)$amount, 2, ',', ' ') . ' ₽';
+}
+
+function status_label($status)
+{
+    return [
+        'Pending' => 'Ожидает обработки',
+        'Processing' => 'В обработке',
+        'Completed' => 'Выполнен',
+        'Cancelled' => 'Отменён',
+    ][$status] ?? $status;
 }
 
 /*
@@ -91,7 +101,7 @@ function render_product_card($p)
                  onerror="this.onerror=null;this.src='images/placeholder.svg';">
         </a>
         <div class="product-info">
-            <span class="product-category"><?php echo e($p['category_name'] ?? 'Uncategorized'); ?></span>
+            <span class="product-category"><?php echo e($p['category_name'] ?? 'Без категории'); ?></span>
             <h3 class="product-name">
                 <a href="product-details.php?id=<?php echo (int)$p['id']; ?>"><?php echo e($p['name']); ?></a>
             </h3>
@@ -99,23 +109,23 @@ function render_product_card($p)
             <div class="product-meta">
                 <span class="product-price"><?php echo money($p['price']); ?></span>
                 <?php if ($inStock): ?>
-                    <span class="stock in-stock">In Stock: <?php echo (int)$p['stock']; ?></span>
+                    <span class="stock in-stock">В наличии: <?php echo (int)$p['stock']; ?></span>
                 <?php else: ?>
-                    <span class="stock out-stock">Out of Stock</span>
+                    <span class="stock out-stock">Нет в наличии</span>
                 <?php endif; ?>
             </div>
             <div class="product-actions">
-                <a href="product-details.php?id=<?php echo (int)$p['id']; ?>" class="btn btn-outline btn-small">View Details</a>
+                <a href="product-details.php?id=<?php echo (int)$p['id']; ?>" class="btn btn-outline btn-small">Подробнее</a>
                 <?php if ($inStock): ?>
                     <!-- Add to cart is a small form that POSTs to cart.php -->
                     <form method="post" action="cart.php" class="inline-form">
                         <input type="hidden" name="action" value="add">
                         <input type="hidden" name="product_id" value="<?php echo (int)$p['id']; ?>">
                         <input type="hidden" name="quantity" value="1">
-                        <button type="submit" class="btn btn-small">Add to Cart</button>
+                        <button type="submit" class="btn btn-small">В корзину</button>
                     </form>
                 <?php else: ?>
-                    <button class="btn btn-small" disabled>Add to Cart</button>
+                    <button class="btn btn-small" disabled>В корзину</button>
                 <?php endif; ?>
             </div>
         </div>

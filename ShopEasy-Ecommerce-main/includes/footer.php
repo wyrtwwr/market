@@ -13,36 +13,36 @@
 <footer class="footer">
     <div class="container footer-inner">
         <div class="footer-col">
-            <h3 class="logo">Shop<span>Easy</span></h3>
-            <p>Your simple online shop for electronics, clothing, shoes, accessories and books.</p>
+            <h3 class="logo"><span>ShopRNV</span></h3>
+            <p>Ваш простой интернет-магазин электроники, одежды, обуви, аксессуаров и книг.</p>
         </div>
         <div class="footer-col">
-            <h4>Quick Links</h4>
+            <h4>Быстрые ссылки</h4>
             <ul>
-                <li><a href="index.php">Home</a></li>
-                <li><a href="products.php">Products</a></li>
-                <li><a href="about.php">About</a></li>
-                <li><a href="contact.php">Contact</a></li>
+                <li><a href="index.php">Главная</a></li>
+                <li><a href="products.php">Товары</a></li>
+                <li><a href="about.php">О нас</a></li>
+                <li><a href="contact.php">Контакты</a></li>
             </ul>
         </div>
         <div class="footer-col">
-            <h4>Account</h4>
+            <h4>Аккаунт</h4>
             <ul>
-                <li><a href="login.php">Login</a></li>
-                <li><a href="register.php">Register</a></li>
-                <li><a href="cart.php">Shopping Cart</a></li>
-                <li><a href="account.php">My Account</a></li>
+                <li><a href="login.php">Войти</a></li>
+                <li><a href="register.php">Регистрация</a></li>
+                <li><a href="cart.php">Корзина</a></li>
+                <li><a href="account.php">Мой аккаунт</a></li>
             </ul>
         </div>
         <div class="footer-col">
-            <h4>Contact</h4>
-            <p>Email: support@shopeasy.test</p>
-            <p>Phone: +1 555 000 1234</p>
-            <p>123 Main Street, Springfield</p>
+            <h4>Контакты</h4>
+            <p>Почта: prudneva17@gmail.com</p>
+            <p>Телефон: +79204167230</p>
+            <p>Дополнительная информация</p>
         </div>
     </div>
     <div class="footer-bottom">
-        <p>&copy; <?php echo date('Y'); ?> ShopEasy. Academic project - not a real store.</p>
+        <p>&copy; <?php echo date('Y'); ?> ShopRNV. Учебный проект</p>
     </div>
 </footer>
 

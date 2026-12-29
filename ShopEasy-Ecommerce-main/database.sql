@@ -137,39 +137,39 @@ INSERT INTO admin (username, password) VALUES
 
 -- ---- Categories ----
 INSERT INTO categories (name) VALUES
-('Electronics'),   -- id 1
-('Clothing'),      -- id 2
-('Shoes'),         -- id 3
-('Accessories'),   -- id 4
-('Books');         -- id 5
+('Электроника'),   -- id 1
+('Одежда'),      -- id 2
+('Обувь'),         -- id 3
+('Аксессуары'),   -- id 4
+('Книги');         -- id 5
 
 -- ---- Products ----
 -- category_id matches the ids above.
 INSERT INTO products (category_id, name, description, price, stock, image) VALUES
 -- Electronics
-(1, 'Wireless Headphones', 'Comfortable over-ear wireless headphones with deep bass and 20-hour battery life. Perfect for music and calls.', 59.99, 25, 'product1.svg'),
-(1, 'Smart Watch', 'Track your steps, heart rate and notifications with this sleek smart watch. Water resistant and lightweight.', 129.99, 15, 'product2.svg'),
-(1, 'Bluetooth Speaker', 'Portable Bluetooth speaker with rich sound and a rugged design. Great for indoor and outdoor use.', 39.99, 40, 'product3.svg'),
-(1, 'USB-C Fast Charger', '20W USB-C wall charger that quickly powers up phones, tablets and other devices.', 19.99, 100, 'product4.svg'),
-(1, 'Wireless Mouse', 'Ergonomic wireless mouse with silent clicks and a long-lasting battery. Plug and play.', 24.99, 60, 'product5.svg'),
+(1, 'Беспроводные наушники', 'Удобные полноразмерные беспроводные наушники с глубокими басами. Работают до 20 часов без подзарядки и подходят для музыки и звонков.', 59.99, 25, 'product1.svg'),
+(1, 'Умные часы', 'Лёгкие влагостойкие часы показывают уведомления, считают шаги и измеряют пульс.', 129.99, 15, 'product2.svg'),
+(1, 'Bluetooth-колонка', 'Портативная Bluetooth-колонка с насыщенным звуком и прочным корпусом. Подходит для дома и улицы.', 39.99, 40, 'product3.svg'),
+(1, 'Быстрая зарядка USB-C', 'Сетевое зарядное устройство USB-C мощностью 20 Вт для быстрой зарядки телефонов, планшетов и других устройств.', 19.99, 100, 'product4.svg'),
+(1, 'Беспроводная мышь', 'Эргономичная беспроводная мышь с тихими кнопками. Долго работает от батарейки и подключается без настройки.', 24.99, 60, 'product5.svg'),
 -- Clothing
-(2, 'Cotton T-Shirt', 'Soft 100% cotton t-shirt available in a classic fit. Breathable and comfortable for daily wear.', 14.99, 80, 'product6.svg'),
-(2, 'Denim Jacket', 'Timeless denim jacket with a modern cut. A versatile layer for any season.', 49.99, 20, 'product7.svg'),
-(2, 'Hooded Sweatshirt', 'Cozy fleece-lined hoodie with a front pocket and adjustable drawstring hood.', 34.99, 35, 'product8.svg'),
-(2, 'Summer Dress', 'Light and flowy summer dress with a floral pattern. Perfect for warm sunny days.', 29.99, 25, 'product9.svg'),
+(2, 'Хлопковая футболка', 'Мягкая футболка классического кроя из 100% хлопка. Дышащая ткань подходит для повседневной носки.', 14.99, 80, 'product6.svg'),
+(2, 'Джинсовая куртка', 'Джинсовая куртка современного кроя, которую легко сочетать с одеждой в любое время года.', 49.99, 20, 'product7.svg'),
+(2, 'Толстовка с капюшоном', 'Тёплая толстовка на флисовой подкладке с карманом спереди и капюшоном на шнурке.', 34.99, 35, 'product8.svg'),
+(2, 'Летнее платье', 'Лёгкое летнее платье с цветочным узором для тёплых солнечных дней.', 29.99, 25, 'product9.svg'),
 -- Shoes
-(3, 'Running Shoes', 'Lightweight running shoes with cushioned soles for maximum comfort on long runs.', 69.99, 30, 'product10.svg'),
-(3, 'Leather Boots', 'Durable leather boots with a classic design. Sturdy and stylish for everyday use.', 89.99, 12, 'product11.svg'),
-(3, 'Casual Sneakers', 'Everyday casual sneakers that pair with any outfit. Comfortable and easy to wear.', 44.99, 45, 'product12.svg'),
+(3, 'Кроссовки для бега', 'Лёгкие кроссовки с амортизирующей подошвой для комфортных длительных пробежек.', 69.99, 30, 'product10.svg'),
+(3, 'Кожаные ботинки', 'Прочные кожаные ботинки классического фасона для повседневной носки.', 89.99, 12, 'product11.svg'),
+(3, 'Повседневные кеды', 'Удобные кеды на каждый день, которые легко сочетать с разной одеждой.', 44.99, 45, 'product12.svg'),
 -- Accessories
-(4, 'Leather Wallet', 'Slim genuine leather wallet with multiple card slots and a coin pocket.', 24.99, 50, 'product13.svg'),
-(4, 'Sunglasses', 'UV-protection sunglasses with a lightweight frame and a modern look.', 19.99, 40, 'product14.svg'),
-(4, 'Travel Backpack', 'Spacious water-resistant backpack with padded laptop compartment and many pockets.', 39.99, 22, 'product15.svg'),
-(4, 'Classic Wrist Watch', 'Elegant analog wrist watch with a stainless steel strap. Simple and timeless.', 59.99, 18, 'product16.svg'),
+(4, 'Кожаный кошелёк', 'Тонкий кошелёк из натуральной кожи с отделениями для карт и карманом для монет.', 24.99, 50, 'product13.svg'),
+(4, 'Солнцезащитные очки', 'Солнцезащитные очки в лёгкой современной оправе с защитой от ультрафиолета.', 19.99, 40, 'product14.svg'),
+(4, 'Дорожный рюкзак', 'Вместительный влагостойкий рюкзак с мягким отделением для ноутбука и множеством карманов.', 39.99, 22, 'product15.svg'),
+(4, 'Классические наручные часы', 'Элегантные аналоговые часы с браслетом из нержавеющей стали.', 59.99, 18, 'product16.svg'),
 -- Books
-(5, 'The Great Novel', 'A best-selling fiction novel full of adventure, mystery and unforgettable characters.', 12.99, 70, 'product17.svg'),
-(5, 'Learn PHP Programming', 'A beginner-friendly guide to building dynamic websites with PHP and MySQL.', 27.99, 33, 'product18.svg'),
-(5, 'Cooking Made Easy', 'Over 100 simple and delicious recipes anyone can cook at home step by step.', 18.99, 28, 'product19.svg');
+(5, 'Великий роман', 'Роман-бестселлер о приключениях, загадках и незабываемых героях.', 12.99, 70, 'product17.svg'),
+(5, 'Изучаем PHP', 'Руководство для начинающих по созданию динамических сайтов на PHP и MySQL.', 27.99, 33, 'product18.svg'),
+(5, 'Готовим легко', 'Более 100 простых и вкусных рецептов с пошаговыми инструкциями для домашнего приготовления.', 18.99, 28, 'product19.svg');
 
 -- ============================================================
 --  End of file

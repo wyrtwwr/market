@@ -50,11 +50,11 @@ $products = $stmt->get_result();
 // --- Get all categories for the filter buttons ---
 $categories = $conn->query("SELECT * FROM categories ORDER BY name");
 
-$page_title = 'Products';
+$page_title = 'Товары';
 include 'includes/header.php';
 ?>
 
-<h1 class="page-title">Our Products</h1>
+<h1 class="page-title">Наши товары</h1>
 
 <!-- ===================== SEARCH + FILTER BAR ===================== -->
 <div id="categories" class="shop-toolbar">
@@ -62,12 +62,12 @@ include 'includes/header.php';
     <form method="get" action="products.php" class="search-form">
         <input type="text" name="search" placeholder="Search products..."
                value="<?php echo e($search); ?>">
-        <button type="submit" class="btn">Search</button>
+        <button type="submit" class="btn">Найти</button>
     </form>
 
     <!-- Category filter links -->
     <div class="category-filter">
-        <a href="products.php" class="filter-chip <?php echo $category_id === 0 ? 'active' : ''; ?>">All</a>
+        <a href="products.php" class="filter-chip <?php echo $category_id === 0 ? 'active' : ''; ?>">Все</a>
         <?php while ($cat = $categories->fetch_assoc()): ?>
             <a href="products.php?category=<?php echo (int)$cat['id']; ?>"
                class="filter-chip <?php echo $category_id === (int)$cat['id'] ? 'active' : ''; ?>">
@@ -79,7 +79,7 @@ include 'includes/header.php';
 
 <!-- ===================== PRODUCT GRID ===================== -->
 <?php if ($products->num_rows === 0): ?>
-    <p class="empty-message">No products found. Try a different search or category.</p>
+    <p class="empty-message">Товары не найдены. Попробуйте изменить поиск или категорию.</p>
 <?php else: ?>
     <div class="product-grid">
         <?php while ($product = $products->fetch_assoc()): ?>

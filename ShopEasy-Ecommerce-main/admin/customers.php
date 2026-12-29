@@ -18,12 +18,12 @@ $customers = $conn->query(
      ORDER BY u.created_at DESC"
 );
 
-$page_title = 'Customers';
+$page_title = 'Клиенты';
 $active     = 'customers';
 include __DIR__ . '/includes/admin-header.php';
 ?>
 
-<h1 class="admin-title">Customers</h1>
+<h1 class="admin-title">Клиенты</h1>
 
 <div class="admin-panel">
     <?php if ($customers->num_rows === 0): ?>

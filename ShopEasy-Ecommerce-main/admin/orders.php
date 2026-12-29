@@ -37,13 +37,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'updat
 
 $view_id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 
-$page_title = 'Orders';
+$page_title = 'Заказы';
 $active     = 'orders';
 include __DIR__ . '/includes/admin-header.php';
 ?>
 
 <?php if (isset($_GET['msg']) && $_GET['msg'] === 'status'): ?>
-    <div class="alert alert-success">Order status updated.</div>
+    <div class="alert alert-success">Статус заказа обновлён.</div>
 <?php endif; ?>
 
 <?php if ($view_id > 0): ?>
@@ -61,8 +61,8 @@ include __DIR__ . '/includes/admin-header.php';
     ?>
 
     <?php if (!$order): ?>
-        <p class="empty-message">Order not found.</p>
-        <a href="orders.php" class="btn">Back to Orders</a>
+        <p class="empty-message">Заказ не найден.</p>
+        <a href="orders.php" class="btn">Назад к заказам</a>
     <?php else: ?>
         <?php
         // Items in this order.
@@ -79,37 +79,37 @@ include __DIR__ . '/includes/admin-header.php';
 
         <div class="admin-panel-head">
             <h1 class="admin-title">Order #<?php echo (int)$order['id']; ?></h1>
-            <a href="orders.php" class="btn btn-outline">Back to Orders</a>
+            <a href="orders.php" class="btn btn-outline">Назад к заказам</a>
         </div>
 
         <div class="admin-two-col">
             <div class="admin-panel">
-                <h2>Customer &amp; Delivery</h2>
-                <p><strong>Customer:</strong> <?php echo e($order['customer_name'] ?? 'Unknown'); ?></p>
+                <h2>Клиент и доставка</h2>
+                <p><strong>Клиент:</strong> <?php echo e($order['customer_name'] ?? 'Неизвестно'); ?></p>
                 <p><strong>Email:</strong> <?php echo e($order['customer_email'] ?? '-'); ?></p>
-                <p><strong>Phone:</strong> <?php echo e($order['phone']); ?></p>
-                <p><strong>Address:</strong> <?php echo e($order['address']); ?></p>
-                <p><strong>Date:</strong> <?php echo date('d M Y, H:i', strtotime($order['created_at'])); ?></p>
+                <p><strong>Телефон:</strong> <?php echo e($order['phone']); ?></p>
+                <p><strong>Адрес:</strong> <?php echo e($order['address']); ?></p>
+                <p><strong>Дата:</strong> <?php echo date('d.m.Y, H:i', strtotime($order['created_at'])); ?></p>
 
                 <!-- Change status form -->
                 <form method="post" action="orders.php" class="status-form">
                     <input type="hidden" name="action" value="update_status">
                     <input type="hidden" name="order_id" value="<?php echo (int)$order['id']; ?>">
                     <input type="hidden" name="from_details" value="1">
-                    <label for="status">Order Status</label>
+                    <label for="status">Статус заказа</label>
                     <select id="status" name="status">
                         <?php foreach ($statuses as $s): ?>
                             <option value="<?php echo $s; ?>" <?php echo $order['status'] === $s ? 'selected' : ''; ?>>
-                                <?php echo $s; ?>
+                                <?php echo e(status_label($s)); ?>
                             </option>
                         <?php endforeach; ?>
                     </select>
-                    <button type="submit" class="btn">Update Status</button>
+                    <button type="submit" class="btn">Обновить статус</button>
                 </form>
             </div>
 
             <div class="admin-panel">
-                <h2>Items</h2>
+                <h2>Товары</h2>
                 <table class="data-table">
                     <thead>
                         <tr><th>Product</th><th>Price</th><th>Qty</th><th>Subtotal</th></tr>

@@ -32,29 +32,29 @@ $recent_orders = $conn->query(
      LIMIT 5"
 );
 
-$page_title = 'Dashboard';
+$page_title = 'Панель управления';
 $active     = 'dashboard';
 include __DIR__ . '/includes/admin-header.php';
 ?>
 
-<h1 class="admin-title">Dashboard</h1>
+<h1 class="admin-title">Панель управления</h1>
 
 <!-- Statistic cards -->
 <div class="stats-grid">
     <div class="stat-card stat-blue">
-        <span class="stat-label">Total Products</span>
+        <span class="stat-label">Всего товаров</span>
         <span class="stat-value"><?php echo (int)$total_products; ?></span>
     </div>
     <div class="stat-card stat-green">
-        <span class="stat-label">Total Customers</span>
+        <span class="stat-label">Всего клиентов</span>
         <span class="stat-value"><?php echo (int)$total_customers; ?></span>
     </div>
     <div class="stat-card stat-orange">
-        <span class="stat-label">Total Orders</span>
+        <span class="stat-label">Всего заказов</span>
         <span class="stat-value"><?php echo (int)$total_orders; ?></span>
     </div>
     <div class="stat-card stat-purple">
-        <span class="stat-label">Total Sales</span>
+        <span class="stat-label">Всего продаж</span>
         <span class="stat-value"><?php echo money($total_sales); ?></span>
     </div>
 </div>
@@ -62,16 +62,16 @@ include __DIR__ . '/includes/admin-header.php';
 <!-- Recent orders -->
 <div class="admin-panel">
     <div class="admin-panel-head">
-        <h2>Recent Orders</h2>
-        <a href="orders.php" class="btn btn-small btn-outline">View All</a>
+        <h2>Последние заказы</h2>
+        <a href="orders.php" class="btn btn-small btn-outline">Все заказы</a>
     </div>
 
     <?php if ($recent_orders->num_rows === 0): ?>
-        <p class="empty-message">No orders yet.</p>
+        <p class="empty-message">Заказов пока нет.</p>
     <?php else: ?>
         <table class="data-table">
             <thead>
-                <tr><th>Order ID</th><th>Customer</th><th>Date</th><th>Total</th><th>Status</th></tr>
+                <tr><th>Номер заказа</th><th>Клиент</th><th>Дата</th><th>Итого</th><th>Статус</th></tr>
             </thead>
             <tbody>
                 <?php while ($order = $recent_orders->fetch_assoc()): ?>
@@ -81,7 +81,7 @@ include __DIR__ . '/includes/admin-header.php';
                         <td><?php echo date('d M Y', strtotime($order['created_at'])); ?></td>
                         <td><?php echo money($order['total_amount']); ?></td>
                         <td><span class="badge status-<?php echo strtolower($order['status']); ?>">
-                            <?php echo e($order['status']); ?></span></td>
+                            <?php echo e(status_label($order['status'])); ?></span></td>
                     </tr>
                 <?php endwhile; ?>
             </tbody>

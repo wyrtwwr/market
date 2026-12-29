@@ -29,16 +29,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // --- Validation ---
     if ($name === '') {
-        $errors[] = 'Product name is required.';
+        $errors[] = 'Введите название товара.';
     }
     if (!is_numeric($price) || $price < 0) {
-        $errors[] = 'Price must be a number (0 or more).';
+        $errors[] = 'Цена должна быть числом от 0 и выше.';
     }
     if (!ctype_digit($stock)) {
-        $errors[] = 'Stock must be a whole number (0 or more).';
+        $errors[] = 'Остаток должен быть целым числом от 0 и выше.';
     }
     if ($category_id <= 0) {
-        $errors[] = 'Please choose a category.';
+        $errors[] = 'Выберите категорию.';
     }
 
     // --- Handle the image upload (optional) ---
@@ -48,15 +48,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $ext = strtolower(pathinfo($_FILES['image']['name'], PATHINFO_EXTENSION));
 
         if (!in_array($ext, $allowed)) {
-            $errors[] = 'Image must be a JPG, PNG, GIF, WEBP or SVG file.';
+        $errors[] = 'Изображение должно быть в формате JPG, PNG, GIF, WEBP или SVG.';
         } elseif ($_FILES['image']['size'] > 2 * 1024 * 1024) {
-            $errors[] = 'Image must be smaller than 2 MB.';
+        $errors[] = 'Размер изображения не должен превышать 2 МБ.';
         } else {
             // Build a unique file name so uploads never overwrite each other.
             $image_name = 'product_' . time() . '_' . rand(1000, 9999) . '.' . $ext;
             $target = __DIR__ . '/../images/' . $image_name;
             if (!move_uploaded_file($_FILES['image']['tmp_name'], $target)) {
-                $errors[] = 'Could not save the uploaded image.';
+                $errors[] = 'Не удалось сохранить загруженное изображение.';
                 $image_name = 'placeholder.svg';
             }
         }
@@ -75,14 +75,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-$page_title = 'Add Product';
+$page_title = 'Добавить товар';
 $active     = 'products';
 include __DIR__ . '/includes/admin-header.php';
 ?>
 
 <div class="admin-panel-head">
-    <h1 class="admin-title">Add Product</h1>
-    <a href="products.php" class="btn btn-outline">Back to Products</a>
+    <h1 class="admin-title">Добавить товар</h1>
+    <a href="products.php" class="btn btn-outline">Назад к товарам</a>
 </div>
 
 <?php if (!empty($errors)): ?>
@@ -130,7 +130,7 @@ include __DIR__ . '/includes/admin-header.php';
         <input type="file" id="image" name="image" accept="image/*">
         <small class="form-hint">If you do not upload an image, a placeholder is used.</small>
 
-        <button type="submit" class="btn btn-large">Add Product</button>
+        <button type="submit" class="btn btn-large">Добавить товар</button>
     </form>
 </div>
 

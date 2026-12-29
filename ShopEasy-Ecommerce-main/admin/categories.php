@@ -21,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $edit_id = (int)($_POST['edit_id'] ?? 0);
 
     if ($name === '') {
-        $errors[] = 'Category name is required.';
+        $errors[] = 'Введите название категории.';
     } else {
         if ($edit_id > 0) {
             // Update an existing category.
@@ -67,12 +67,12 @@ $categories = $conn->query(
      ORDER BY c.name"
 );
 
-$page_title = 'Categories';
+$page_title = 'Категории';
 $active     = 'categories';
 include __DIR__ . '/includes/admin-header.php';
 ?>
 
-<h1 class="admin-title">Categories</h1>
+<h1 class="admin-title">Категории</h1>
 
 <?php if (isset($_GET['msg'])): ?>
     <div class="alert alert-success">
@@ -120,7 +120,7 @@ include __DIR__ . '/includes/admin-header.php';
 
     <!-- Category list -->
     <div class="admin-panel">
-        <h2>All Categories</h2>
+        <h2>Все категории</h2>
         <?php if ($categories->num_rows === 0): ?>
             <p class="empty-message">No categories yet.</p>
         <?php else: ?>

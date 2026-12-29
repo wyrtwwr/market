@@ -59,13 +59,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // Validate the delivery details.
     if ($phone === '') {
-        $errors[] = 'Please enter your phone number.';
+        $errors[] = 'Введите номер телефона.';
     }
     if ($address === '') {
-        $errors[] = 'Please enter your delivery address.';
+        $errors[] = 'Введите адрес доставки.';
     }
     if (empty($cart_items)) {
-        $errors[] = 'Your cart is empty.';
+        $errors[] = 'Ваша корзина пуста.';
     }
 
     if (empty($errors)) {
@@ -110,16 +110,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } catch (mysqli_sql_exception $e) {
             // Something failed - undo all changes.
             $conn->rollback();
-            $errors[] = 'Sorry, something went wrong while placing your order. Please try again.';
+            $errors[] = 'Не удалось оформить заказ. Попробуйте ещё раз.';
         }
     }
 }
 
-$page_title = 'Checkout';
+$page_title = 'Оформление заказа';
 include 'includes/header.php';
 ?>
 
-<h1 class="page-title">Checkout</h1>
+<h1 class="page-title">Оформление заказа</h1>
 
 <?php if (!empty($errors)): ?>
     <div class="alert alert-error">
@@ -132,34 +132,34 @@ include 'includes/header.php';
 <div class="checkout-grid">
     <!-- Delivery details form -->
     <div class="card">
-        <h2>Delivery Details</h2>
+        <h2>Данные доставки</h2>
         <form method="post" action="checkout.php" id="checkoutForm" novalidate>
-            <label for="name">Full Name</label>
+            <label for="name">Полное имя</label>
             <input type="text" id="name" value="<?php echo e($user['name']); ?>" readonly>
 
             <label for="email">Email</label>
             <input type="email" id="email" value="<?php echo e($user['email']); ?>" readonly>
 
-            <label for="phone">Phone Number</label>
+            <label for="phone">Номер телефона</label>
             <input type="text" id="phone" name="phone"
                    value="<?php echo e($_POST['phone'] ?? ''); ?>" required>
 
-            <label for="address">Delivery Address</label>
+            <label for="address">Адрес доставки</label>
             <textarea id="address" name="address" rows="3" required><?php echo e($_POST['address'] ?? ''); ?></textarea>
 
-            <label>Payment Method</label>
-            <input type="text" value="Cash on Delivery" readonly>
+            <label>Способ оплаты</label>
+            <input type="text" value="Наложенный платёж" readonly>
 
-            <button type="submit" class="btn btn-large btn-block">Place Order</button>
+            <button type="submit" class="btn btn-large btn-block">Оформить заказ</button>
         </form>
     </div>
 
     <!-- Order summary -->
     <div class="card">
-        <h2>Order Summary</h2>
+        <h2>Состав заказа</h2>
         <table class="data-table">
             <thead>
-                <tr><th>Product</th><th>Qty</th><th>Subtotal</th></tr>
+                <tr><th>Товар</th><th>Кол-во</th><th>Сумма</th></tr>
             </thead>
             <tbody>
                 <?php foreach ($cart_items as $item): ?>
@@ -172,7 +172,7 @@ include 'includes/header.php';
             </tbody>
             <tfoot>
                 <tr>
-                    <td colspan="2" class="text-right"><strong>Total</strong></td>
+                    <td colspan="2" class="text-right"><strong>Итого</strong></td>
                     <td><strong><?php echo money($subtotal); ?></strong></td>
                 </tr>
             </tfoot>

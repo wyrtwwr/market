@@ -25,7 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $password = $_POST['password'] ?? '';
 
     if ($email === '' || $password === '') {
-        $errors[] = 'Please enter both email and password.';
+        $errors[] = 'Введите email и пароль.';
     } else {
         // Look up the user by email (prepared statement).
         $stmt = $conn->prepare("SELECT id, name, password FROM users WHERE email = ?");
@@ -42,21 +42,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } else {
             // We show the same message whether the email or password
             // was wrong, so attackers cannot tell which one existed.
-            $errors[] = 'Invalid email or password.';
+            $errors[] = 'Неверный email или пароль.';
         }
     }
 }
 
-$page_title = 'Login';
+$page_title = 'Вход';
 include 'includes/header.php';
 ?>
 
 <div class="form-page">
     <div class="form-card">
-        <h1>Login</h1>
+        <h1>Вход</h1>
 
         <?php if (isset($_GET['registered'])): ?>
-            <div class="alert alert-success">Registration successful! You can now log in.</div>
+            <div class="alert alert-success">Регистрация прошла успешно! Теперь вы можете войти.</div>
         <?php endif; ?>
 
         <?php if (!empty($errors)): ?>
@@ -71,13 +71,13 @@ include 'includes/header.php';
             <label for="email">Email</label>
             <input type="email" id="email" name="email" value="<?php echo e($email); ?>" required>
 
-            <label for="password">Password</label>
+            <label for="password">Пароль</label>
             <input type="password" id="password" name="password" required>
 
-            <button type="submit" class="btn btn-block">Login</button>
+            <button type="submit" class="btn btn-block">Войти</button>
         </form>
 
-        <p class="form-footer">Don't have an account? <a href="register.php">Register here</a></p>
+        <p class="form-footer">Нет аккаунта? <a href="register.php">Зарегистрируйтесь</a></p>
     </div>
 </div>
 

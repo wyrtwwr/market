@@ -25,23 +25,23 @@ $featured = $conn->query(
      LIMIT 8"
 );
 
-$page_title = 'Home';
+$page_title = 'Главная';
 include 'includes/header.php';
 ?>
 
 <!-- ===================== HERO / BANNER ===================== -->
 <section class="hero">
     <div class="hero-text">
-        <h1>Shop Smarter, <span>Not Harder</span></h1>
-        <p>Discover great products at great prices. Electronics, clothing, shoes,
-           accessories and books - all in one simple store.</p>
-        <a href="products.php" class="btn btn-large">Shop Now</a>
+        <h1>Покупайте умнее, <span>а не сложнее</span></h1>
+        <p>Открывайте отличные товары по выгодным ценам. Электроника, одежда, обувь,
+           аксессуары и книги — всё в одном удобном магазине.</p>
+        <a href="products.php" class="btn btn-large">Перейти к покупкам</a>
     </div>
 </section>
 
 <!-- ===================== CATEGORIES ===================== -->
 <section id="categories" class="section">
-    <h2 class="section-title">Shop by Category</h2>
+    <h2 class="section-title">Категории товаров</h2>
     <div class="category-grid">
         <?php while ($cat = $categories->fetch_assoc()): ?>
             <!-- Clicking a category opens the products page filtered by it -->
@@ -55,25 +55,25 @@ include 'includes/header.php';
 
 <!-- ===================== FEATURED PRODUCTS ===================== -->
 <section class="section">
-    <h2 class="section-title">Featured Products</h2>
+    <h2 class="section-title">Избранные товары</h2>
     <div class="product-grid">
         <?php while ($product = $featured->fetch_assoc()): ?>
             <?php render_product_card($product); // shared card layout ?>
         <?php endwhile; ?>
     </div>
     <div class="center">
-        <a href="products.php" class="btn btn-outline">View All Products</a>
+        <a href="products.php" class="btn btn-outline">Все товары</a>
     </div>
 </section>
 
 <!-- ===================== SHORT ABOUT ===================== -->
 <section class="section about-strip">
     <div class="about-strip-inner">
-        <h2>About ShopEasy</h2>
-        <p>ShopEasy is a demo online store built as a university web programming project.
-           It shows how a real e-commerce site works: browsing products, adding them to a
-           cart, creating an account and placing orders - all powered by PHP and MySQL.</p>
-        <a href="about.php" class="btn btn-outline">Learn More</a>
+        <h2>О ShopEasy</h2>
+        <p>ShopEasy — демонстрационный интернет-магазин, созданный в рамках учебного проекта.
+           Здесь показана работа настоящего интернет-магазина: просмотр товаров, добавление в
+           корзину, создание аккаунта и оформление заказов на PHP и MySQL.</p>
+        <a href="about.php" class="btn btn-outline">Узнать больше</a>
     </div>
 </section>
 

@@ -38,19 +38,19 @@ $stmt->bind_param('i', $order_id);
 $stmt->execute();
 $items = $stmt->get_result();
 
-$page_title = 'Order Confirmed';
+$page_title = 'Заказ оформлен';
 include 'includes/header.php';
 ?>
 
 <div class="confirmation">
     <div class="confirmation-icon">&#10004;</div>
-    <h1>Thank you for your order!</h1>
-    <p>Your order has been placed successfully.</p>
-    <p class="order-number">Your Order ID is <strong>#<?php echo (int)$order['id']; ?></strong></p>
+    <h1>Спасибо за заказ!</h1>
+    <p>Ваш заказ успешно оформлен.</p>
+    <p class="order-number">Номер заказа: <strong>#<?php echo (int)$order['id']; ?></strong></p>
 
     <table class="data-table">
         <thead>
-            <tr><th>Product</th><th>Price</th><th>Qty</th><th>Subtotal</th></tr>
+            <tr><th>Товар</th><th>Цена</th><th>Кол-во</th><th>Сумма</th></tr>
         </thead>
         <tbody>
             <?php while ($item = $items->fetch_assoc()): ?>
@@ -64,18 +64,18 @@ include 'includes/header.php';
         </tbody>
         <tfoot>
             <tr>
-                <td colspan="3" class="text-right"><strong>Total</strong></td>
+                <td colspan="3" class="text-right"><strong>Итого</strong></td>
                 <td><strong><?php echo money($order['total_amount']); ?></strong></td>
             </tr>
         </tfoot>
     </table>
 
-    <p><strong>Payment Method:</strong> Cash on Delivery</p>
-    <p><strong>Delivery Address:</strong> <?php echo e($order['address']); ?></p>
+    <p><strong>Способ оплаты:</strong> Наложенный платёж</p>
+    <p><strong>Адрес доставки:</strong> <?php echo e($order['address']); ?></p>
 
     <div class="confirmation-actions">
-        <a href="orders.php" class="btn">View My Orders</a>
-        <a href="products.php" class="btn btn-outline">Continue Shopping</a>
+        <a href="orders.php" class="btn">Мои заказы</a>
+        <a href="products.php" class="btn btn-outline">Продолжить покупки</a>
     </div>
 </div>
 

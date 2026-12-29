@@ -21,23 +21,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $message = trim($_POST['message'] ?? '');
 
     if ($name === '' || $message === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $errors[] = 'Please fill in all fields with a valid email.';
+        $errors[] = 'Заполните все поля и укажите корректный email.';
     } else {
         // In a real site we would email this. Here we just confirm.
         $sent = true;
     }
 }
 
-$page_title = 'Contact';
+$page_title = 'Контакты';
 include 'includes/header.php';
 ?>
 
-<h1 class="page-title">Contact Us</h1>
+<h1 class="page-title">Свяжитесь с нами</h1>
 
 <div class="form-page">
     <div class="form-card">
         <?php if ($sent): ?>
-            <div class="alert alert-success">Thank you for your message! We will get back to you soon.</div>
+            <div class="alert alert-success">Спасибо за сообщение! Мы скоро с вами свяжемся.</div>
         <?php endif; ?>
 
         <?php if (!empty($errors)): ?>
@@ -49,16 +49,16 @@ include 'includes/header.php';
         <?php endif; ?>
 
         <form method="post" action="contact.php" id="contactForm" novalidate>
-            <label for="name">Your Name</label>
+            <label for="name">Ваше имя</label>
             <input type="text" id="name" name="name" required>
 
-            <label for="email">Your Email</label>
+            <label for="email">Ваш email</label>
             <input type="email" id="email" name="email" required>
 
             <label for="message">Message</label>
             <textarea id="message" name="message" rows="5" required></textarea>
 
-            <button type="submit" class="btn btn-block">Send Message</button>
+            <button type="submit" class="btn btn-block">Отправить сообщение</button>
         </form>
     </div>
 </div>

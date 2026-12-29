@@ -31,16 +31,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // --- Server-side validation ---
     if (strlen($name) < 2) {
-        $errors[] = 'Please enter your full name.';
+        $errors[] = 'Введите полное имя.';
     }
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $errors[] = 'Please enter a valid email address.';
+        $errors[] = 'Введите корректный email.';
     }
     if (strlen($password) < 6) {
-        $errors[] = 'Password must be at least 6 characters long.';
+        $errors[] = 'Пароль должен содержать минимум 6 символов.';
     }
     if ($password !== $confirm) {
-        $errors[] = 'Passwords do not match.';
+        $errors[] = 'Пароли не совпадают.';
     }
 
     // Check the email is not already registered.
@@ -49,7 +49,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt->bind_param('s', $email);
         $stmt->execute();
         if ($stmt->get_result()->num_rows > 0) {
-            $errors[] = 'That email is already registered. Please log in instead.';
+            $errors[] = 'Этот email уже зарегистрирован. Войдите в аккаунт.';
         }
     }
 
@@ -67,13 +67,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-$page_title = 'Register';
+$page_title = 'Регистрация';
 include 'includes/header.php';
 ?>
 
 <div class="form-page">
     <div class="form-card">
-        <h1>Create an Account</h1>
+        <h1>Создание аккаунта</h1>
 
         <?php if (!empty($errors)): ?>
             <div class="alert alert-error">
@@ -87,22 +87,22 @@ include 'includes/header.php';
 
         <!-- id="registerForm" is used by JavaScript for extra browser-side checks -->
         <form method="post" action="register.php" id="registerForm" novalidate>
-            <label for="name">Full Name</label>
+            <label for="name">Полное имя</label>
             <input type="text" id="name" name="name" value="<?php echo e($name); ?>" required>
 
             <label for="email">Email</label>
             <input type="email" id="email" name="email" value="<?php echo e($email); ?>" required>
 
-            <label for="password">Password</label>
+            <label for="password">Пароль</label>
             <input type="password" id="password" name="password" required>
 
-            <label for="confirm_password">Confirm Password</label>
+            <label for="confirm_password">Подтвердите пароль</label>
             <input type="password" id="confirm_password" name="confirm_password" required>
 
-            <button type="submit" class="btn btn-block">Register</button>
+            <button type="submit" class="btn btn-block">Зарегистрироваться</button>
         </form>
 
-        <p class="form-footer">Already have an account? <a href="login.php">Login here</a></p>
+        <p class="form-footer">Уже есть аккаунт? <a href="login.php">Войдите</a></p>
     </div>
 </div>
 

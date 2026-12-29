@@ -19,14 +19,14 @@ $products = $conn->query(
      ORDER BY p.id DESC"
 );
 
-$page_title = 'Products';
+$page_title = 'Товары';
 $active     = 'products';
 include __DIR__ . '/includes/admin-header.php';
 ?>
 
 <div class="admin-panel-head">
-    <h1 class="admin-title">Products</h1>
-    <a href="add-product.php" class="btn">+ Add Product</a>
+    <h1 class="admin-title">Товары</h1>
+    <a href="add-product.php" class="btn">+ Добавить товар</a>
 </div>
 
 <!-- Show a success message after add/edit/delete -->
@@ -45,18 +45,12 @@ include __DIR__ . '/includes/admin-header.php';
 
 <div class="admin-panel">
     <?php if ($products->num_rows === 0): ?>
-        <p class="empty-message">No products yet. Click "Add Product" to create one.</p>
+        <p class="empty-message">Товаров пока нет. Нажмите «Добавить товар», чтобы создать его.</p>
     <?php else: ?>
         <table class="data-table">
             <thead>
                 <tr>
-                    <th>ID</th>
-                    <th>Image</th>
-                    <th>Name</th>
-                    <th>Category</th>
-                    <th>Price</th>
-                    <th>Stock</th>
-                    <th>Actions</th>
+                    <th>ID</th><th>Изображение</th><th>Название</th><th>Категория</th><th>Цена</th><th>Остаток</th><th>Действия</th>
                 </tr>
             </thead>
             <tbody>
@@ -69,7 +63,7 @@ include __DIR__ . '/includes/admin-header.php';
                                  onerror="this.onerror=null;this.src='../images/placeholder.svg';">
                         </td>
                         <td><?php echo e($p['name']); ?></td>
-                        <td><?php echo e($p['category_name'] ?? 'Uncategorized'); ?></td>
+                        <td><?php echo e($p['category_name'] ?? 'Без категории'); ?></td>
                         <td><?php echo money($p['price']); ?></td>
                         <td><?php echo (int)$p['stock']; ?></td>
                         <td class="table-actions">
@@ -77,7 +71,7 @@ include __DIR__ . '/includes/admin-header.php';
                             <!-- Delete asks for confirmation via JavaScript before running -->
                             <a href="delete-product.php?id=<?php echo (int)$p['id']; ?>"
                                class="btn btn-small btn-danger"
-                               onclick="return confirm('Delete this product? This cannot be undone.');">Delete</a>
+                               onclick="return confirm('Удалить этот товар? Отменить действие нельзя.');">Удалить</a>
                         </td>
                     </tr>
                 <?php endwhile; ?>

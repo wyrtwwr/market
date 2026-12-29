@@ -36,40 +36,40 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $_SESSION['admin_username'] = $admin['username'];
         redirect('index.php');
     } else {
-        $error = 'Invalid username or password.';
+        $error = 'Неверное имя пользователя или пароль.';
     }
 }
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Login | ShopEasy</title>
+    <title>Вход администратора | ShopEasy</title>
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body class="admin-login-body">
 
 <div class="admin-login-box">
-    <h1>Shop<span>Easy</span> Admin</h1>
-    <p class="admin-login-sub">Please log in to manage the store</p>
+    <h1>Shop<span>Easy</span> Администратор</h1>
+    <p class="admin-login-sub">Войдите, чтобы управлять магазином</p>
 
     <?php if ($error !== ''): ?>
         <div class="alert alert-error"><?php echo e($error); ?></div>
     <?php endif; ?>
 
     <form method="post" action="login.php">
-        <label for="username">Username</label>
+        <label for="username">Имя пользователя</label>
         <input type="text" id="username" name="username" required autofocus>
 
-        <label for="password">Password</label>
+        <label for="password">Пароль</label>
         <input type="password" id="password" name="password" required>
 
-        <button type="submit" class="btn btn-block">Login</button>
+        <button type="submit" class="btn btn-block">Войти</button>
     </form>
 
     <p class="form-hint">Default demo login: admin / admin000</p>
-    <p class="admin-login-back"><a href="../index.php">&larr; Back to store</a></p>
+    <p class="admin-login-back"><a href="../index.php">&larr; Назад в магазин</a></p>
 </div>
 
 </body>

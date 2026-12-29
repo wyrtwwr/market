@@ -28,40 +28,40 @@ $stmt->bind_param('i', $_SESSION['user_id']);
 $stmt->execute();
 $orders = $stmt->get_result();
 
-$page_title = 'My Account';
+$page_title = 'Мой аккаунт';
 include 'includes/header.php';
 ?>
 
-<h1 class="page-title">My Account</h1>
+<h1 class="page-title">Мой аккаунт</h1>
 
 <div class="account-grid">
     <!-- Profile card -->
     <div class="card profile-card">
-        <h2>Profile</h2>
-        <p><strong>Name:</strong> <?php echo e($user['name']); ?></p>
+        <h2>Профиль</h2>
+        <p><strong>Имя:</strong> <?php echo e($user['name']); ?></p>
         <p><strong>Email:</strong> <?php echo e($user['email']); ?></p>
-        <p><strong>Member since:</strong> <?php echo date('d M Y', strtotime($user['created_at'])); ?></p>
-        <a href="logout.php" class="btn btn-small">Logout</a>
+        <p><strong>На сайте с:</strong> <?php echo date('d M Y', strtotime($user['created_at'])); ?></p>
+        <a href="logout.php" class="btn btn-small">Выйти</a>
     </div>
 
     <!-- Recent orders card -->
     <div class="card orders-card">
         <div class="card-head">
-            <h2>Recent Orders</h2>
-            <a href="orders.php" class="btn btn-small btn-outline">View All Orders</a>
+            <h2>Последние заказы</h2>
+            <a href="orders.php" class="btn btn-small btn-outline">Все заказы</a>
         </div>
 
         <?php if ($orders->num_rows === 0): ?>
-            <p class="empty-message">You have not placed any orders yet.
-               <a href="products.php">Start shopping</a>.</p>
+            <p class="empty-message">Вы ещё не оформляли заказы.
+               <a href="products.php">Начать покупки</a>.</p>
         <?php else: ?>
             <table class="data-table">
                 <thead>
                     <tr>
-                        <th>Order ID</th>
-                        <th>Date</th>
-                        <th>Total</th>
-                        <th>Status</th>
+                        <th>Номер заказа</th>
+                        <th>Дата</th>
+                        <th>Итого</th>
+                        <th>Статус</th>
                         <th></th>
                     </tr>
                 </thead>
@@ -72,8 +72,8 @@ include 'includes/header.php';
                             <td><?php echo date('d M Y', strtotime($order['created_at'])); ?></td>
                             <td><?php echo money($order['total_amount']); ?></td>
                             <td><span class="badge status-<?php echo strtolower($order['status']); ?>">
-                                <?php echo e($order['status']); ?></span></td>
-                            <td><a href="orders.php?id=<?php echo (int)$order['id']; ?>" class="link">View</a></td>
+                                <?php echo e(status_label($order['status'])); ?></span></td>
+                            <td><a href="orders.php?id=<?php echo (int)$order['id']; ?>" class="link">Открыть</a></td>
                         </tr>
                     <?php endwhile; ?>
                 </tbody>

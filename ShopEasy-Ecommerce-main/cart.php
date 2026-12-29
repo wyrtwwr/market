@@ -127,14 +127,14 @@ if (!empty($_SESSION['cart'])) {
     }
 }
 
-$page_title = 'Shopping Cart';
+$page_title = 'Корзина';
 include 'includes/header.php';
 ?>
 
-<h1 class="page-title">Shopping Cart</h1>
+<h1 class="page-title">Корзина</h1>
 
 <?php if (empty($cart_items)): ?>
-    <p class="empty-message">Your cart is empty. <a href="products.php">Go shopping</a>.</p>
+    <p class="empty-message">Ваша корзина пуста. <a href="products.php">Перейти к покупкам</a>.</p>
 <?php else: ?>
 
     <!-- One form wraps the table. The "Update Cart" button submits every quantity.
@@ -145,11 +145,11 @@ include 'includes/header.php';
         <table class="data-table cart-table">
             <thead>
                 <tr>
-                    <th>Product</th>
-                    <th>Price</th>
-                    <th>Quantity</th>
-                    <th>Subtotal</th>
-                    <th>Remove</th>
+                    <th>Товар</th>
+                    <th>Цена</th>
+                    <th>Количество</th>
+                    <th>Сумма</th>
+                    <th>Удалить</th>
                 </tr>
             </thead>
             <tbody>
@@ -175,8 +175,8 @@ include 'includes/header.php';
                         <td>
                             <button type="submit" name="remove_id" value="<?php echo (int)$item['id']; ?>"
                                     class="btn btn-small btn-danger"
-                                    onclick="return confirm('Remove this item from the cart?');">
-                                Remove
+                                    onclick="return confirm('Удалить этот товар из корзины?');">
+                                Удалить
                             </button>
                         </td>
                     </tr>
@@ -185,18 +185,18 @@ include 'includes/header.php';
         </table>
 
         <div class="cart-buttons">
-            <button type="submit" class="btn btn-outline">Update Cart</button>
+            <button type="submit" class="btn btn-outline">Обновить корзину</button>
         </div>
     </form>
 
     <!-- Cart summary + checkout -->
     <div class="cart-summary">
         <div class="summary-line">
-            <span>Total Items:</span>
+            <span>Всего товаров:</span>
             <strong><?php echo cart_count(); ?></strong>
         </div>
         <div class="summary-line total">
-            <span>Subtotal:</span>
+            <span>Промежуточный итог:</span>
             <strong><?php echo money($subtotal); ?></strong>
         </div>
         <div class="cart-summary-actions">
@@ -204,9 +204,9 @@ include 'includes/header.php';
             <form method="post" action="cart.php" class="inline-form">
                 <input type="hidden" name="action" value="clear">
                 <button type="submit" class="btn btn-outline btn-danger"
-                        onclick="return confirm('Clear the whole cart?');">Clear Cart</button>
+                        onclick="return confirm('Очистить всю корзину?');">Очистить корзину</button>
             </form>
-            <a href="checkout.php" class="btn btn-large">Proceed to Checkout</a>
+            <a href="checkout.php" class="btn btn-large">Оформить заказ</a>
         </div>
     </div>
 

@@ -17,7 +17,7 @@ function nav_active($key, $active)
 }
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -30,10 +30,10 @@ function nav_active($key, $active)
 <!-- Top bar -->
 <header class="admin-topbar">
     <button class="nav-toggle" id="adminNavToggle" aria-label="Menu">&#9776;</button>
-    <span class="admin-logo">Shop<span>Easy</span> Admin</span>
+    <span class="admin-logo">Shop<span>Easy</span> Админ</span>
     <div class="admin-topbar-right">
-        <span class="admin-hello">Hello, <?php echo e($_SESSION['admin_username'] ?? 'Admin'); ?></span>
-        <a href="logout.php" class="btn btn-small">Logout</a>
+        <span class="admin-hello">Здравствуйте, <?php echo e($_SESSION['admin_username'] ?? 'Администратор'); ?></span>
+        <a href="logout.php" class="btn btn-small">Выйти</a>
     </div>
 </header>
 
@@ -41,12 +41,12 @@ function nav_active($key, $active)
     <!-- Side menu -->
     <aside class="admin-sidebar" id="adminSidebar">
         <nav>
-            <a href="index.php"      class="<?php echo nav_active('dashboard', $active); ?>">Dashboard</a>
-            <a href="products.php"   class="<?php echo nav_active('products', $active); ?>">Products</a>
-            <a href="categories.php" class="<?php echo nav_active('categories', $active); ?>">Categories</a>
-            <a href="orders.php"     class="<?php echo nav_active('orders', $active); ?>">Orders</a>
-            <a href="customers.php"  class="<?php echo nav_active('customers', $active); ?>">Customers</a>
-            <a href="../index.php" target="_blank">View Store &#8599;</a>
+            <a href="index.php"      class="<?php echo nav_active('dashboard', $active); ?>">Панель</a>
+            <a href="products.php"   class="<?php echo nav_active('products', $active); ?>">Товары</a>
+            <a href="categories.php" class="<?php echo nav_active('categories', $active); ?>">Категории</a>
+            <a href="orders.php"     class="<?php echo nav_active('orders', $active); ?>">Заказы</a>
+            <a href="customers.php"  class="<?php echo nav_active('customers', $active); ?>">Клиенты</a>
+            <a href="../index.php" target="_blank">Открыть магазин &#8599;</a>
         </nav>
     </aside>
 

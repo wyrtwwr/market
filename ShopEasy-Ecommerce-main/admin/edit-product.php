@@ -38,16 +38,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // --- Validation (same rules as add-product) ---
     if ($name === '') {
-        $errors[] = 'Product name is required.';
+        $errors[] = 'Введите название товара.';
     }
     if (!is_numeric($price) || $price < 0) {
-        $errors[] = 'Price must be a number (0 or more).';
+        $errors[] = 'Цена должна быть числом от 0 и выше.';
     }
     if (!ctype_digit($stock)) {
-        $errors[] = 'Stock must be a whole number (0 or more).';
+        $errors[] = 'Остаток должен быть целым числом от 0 и выше.';
     }
     if ($category_id <= 0) {
-        $errors[] = 'Please choose a category.';
+        $errors[] = 'Выберите категорию.';
     }
 
     // Keep the old image unless a new one is uploaded.
@@ -91,14 +91,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $product['category_id'] = $category_id;
 }
 
-$page_title = 'Edit Product';
+$page_title = 'Редактировать товар';
 $active     = 'products';
 include __DIR__ . '/includes/admin-header.php';
 ?>
 
 <div class="admin-panel-head">
-    <h1 class="admin-title">Edit Product</h1>
-    <a href="products.php" class="btn btn-outline">Back to Products</a>
+    <h1 class="admin-title">Редактировать товар</h1>
+    <a href="products.php" class="btn btn-outline">Назад к товарам</a>
 </div>
 
 <?php if (!empty($errors)): ?>
